@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <a href="{% url 'menu_principal' %}" class="back-link">
+        <i class="fas fa-arrow-left"></i> Volver al menú
+    </a>
+
+    <div class="content-card">
+        <h2 class="mb-4">Escáner IA</h2>
+
+        <div class="row g-4 mt-3">
+            <!-- Escanear Pieza -->
+            <div class="col-12 col-md-6">
+                <a href="{% url 'escanear_pieza' %}" class="menu-card menu-card-azul">
+                    <i class="fas fa-camera"></i>
+                    <h3>Escanear Pieza</h3>
+                    <p>Identificar repuesto y función</p>
+                </a>
+            </div>
+
+            <!-- Escanear Vehículo -->
+            <div class="col-12 col-md-6">
+                <a href="{% url 'diagnosticar_vehiculo' %}" class="menu-card menu-card-naranja">
+                    <i class="fas fa-camera"></i>
+                    <h3>Escanear Vehículo</h3>
+                    <p>Diagnóstico automático</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

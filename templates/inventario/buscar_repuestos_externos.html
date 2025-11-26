@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <a href="{% url 'menu_principal' %}" class="back-link">
+        <i class="fas fa-arrow-left"></i> Volver al menú
+    </a>
+
+    <div class="content-card">
+        <h2 class="mb-4">Buscar Repuestos Externos</h2>
+
+        <form method="get" class="row g-3">
+            <div class="col-md-6">
+                <input type="text" name="marca_modelo" class="form-control" 
+                       placeholder="Marca/Modelo">
+            </div>
+            <div class="col-md-4">
+                <input type="text" name="padron" class="form-control" 
+                       placeholder="Padrón">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-secondary-custom w-100">
+                    <i class="fas fa-search"></i> Buscar Repuestos
+                </button>
+            </div>
+        </form>
+
+        {% if resultados %}
+            <div class="mt-4">
+                <!-- Aquí se mostrarían los resultados de proveedores externos -->
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

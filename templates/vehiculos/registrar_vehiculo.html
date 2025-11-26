@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <a href="{% url 'menu_principal' %}" class="back-link">
+        <i class="fas fa-arrow-left"></i> Volver al menú
+    </a>
+
+    <div class="content-card">
+        <h2 class="mb-4">Registrar Vehículo</h2>
+
+        <form method="post" class="row g-3">
+            {% csrf_token %}
+            
+            <div class="col-md-6">
+                <label class="form-label">Marca</label>
+                {{ form.marca }}
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Modelo</label>
+                {{ form.modelo }}
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Patente</label>
+                {{ form.patente }}
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Color</label>
+                {{ form.color }}
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Año</label>
+                {{ form.año }}
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">RUT/Pasaporte Dueño</label>
+                {{ form.rut_dueño }}
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">Nombre del Dueño</label>
+                {{ form.nombre_dueño }}
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Teléfono del Dueño</label>
+                {{ form.telefono_dueño }}
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Email del Dueño</label>
+                {{ form.email_dueño }}
+            </div>
+
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary-custom w-100 btn-lg">
+                    <i class="fas fa-save me-2"></i> Registrar Vehículo
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <a href="{% url 'menu_principal' %}" class="back-link">
+        <i class="fas fa-arrow-left"></i> Volver al menú
+    </a>
+
+    <div class="content-card">
+        <h2 class="mb-4">Buscar OTEC</h2>
+
+        <form method="get" class="row g-3 mb-4">
+            <div class="col-md-10">
+                <input type="text" name="patente" class="form-control" 
+                       placeholder="Ingrese la patente" 
+                       style="text-transform: uppercase;">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary-custom w-100">
+                    <i class="fas fa-search"></i> Buscar
+                </button>
+            </div>
+        </form>
+
+        {% if resultado %}
+            <div class="alert-info-custom">
+                <h4>Vehículo: {{ resultado.vehiculo.marca }} {{ resultado.vehiculo.modelo }}</h4>
+                <p><strong>Patente:</strong> {{ resultado.vehiculo.patente }}</p>
+                
+                {% if resultado.tiene_revision_vigente %}
+                    <div class="prioridad-baja">
+                        <i class="fas fa-check-circle me-2"></i>
+                        Revisión Técnica Vigente
+                    </div>
+                {% else %}
+                    <div class="prioridad-alta">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Sin Revisión Técnica Vigente
+                    </div>
+                {% endif %}
+
+                {% if resultado.revisiones %}
+                    <h5 class="mt-4 mb-3">Historial de Revisiones:</h5>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Vencimiento</th>
+                                    <th>Estado</th>
+                                    <th>Centro</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for revision in resultado.revisiones %}
+                                    <tr>
+                                        <td>{{ revision.fecha_revision|date:"d/m/Y" }}</td>
+                                        <td>{{ revision.fecha_vencimiento|date:"d/m/Y" }}</td>
+                                        <td>
+                                            <span class="badge bg-{{ revision.estado|yesno:'success,warning,danger' }}">
+                                                {{ revision.get_estado_display }}
+                                            </span>
+                                        </td>
+                                        <td>{{ revision.centro_revision|default:"No especificado" }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

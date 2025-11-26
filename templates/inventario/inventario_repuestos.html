@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <a href="{% url 'menu_principal' %}" class="back-link">
+        <i class="fas fa-arrow-left"></i> Volver al menú
+    </a>
+
+    <div class="content-card">
+        <h2 class="mb-4">Inventario de Repuestos</h2>
+
+        <!-- Formulario de búsqueda -->
+        <form method="get" class="row g-3 mb-4">
+            <div class="col-md-6">
+                <input type="text" name="marca_modelo" class="form-control" 
+                       placeholder="Buscar por Marca/Modelo" 
+                       value="{{ marca_modelo }}">
+            </div>
+            <div class="col-md-4">
+                <input type="text" name="padron" class="form-control" 
+                       placeholder="Buscar por Padrón" 
+                       value="{{ padron }}">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary-custom w-100">
+                    <i class="fas fa-search"></i> Buscar
+                </button>
+            </div>
+        </form>
+
+        <!-- Lista de repuestos -->
+        <div class="row">
+            {% for repuesto in repuestos %}
+                <div class="col-md-6 col-lg-4 mb-3">
+                    <div class="repuesto-card">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <i class="fas fa-box text-muted me-2"></i>
+                                <h5 class="d-inline">{{ repuesto.nombre }}</h5>
+                            </div>
+                        </div>
+                        
+                        <p class="text-muted mb-2">
+                            {% if repuesto.marca_compatible %}
+                                {{ repuesto.marca_compatible }} {{ repuesto.modelo_compatible }}
+                            {% else %}
+                                Universal Todos
+                            {% endif %}
+                        </p>
+                        
+                        <div class="mb-2">
+                            <small class="text-muted">Padrón: {{ repuesto.padron }}</small>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="stock-badge">
+                                Stock: {{ repuesto.stock }}
+                            </span>
+                            <span class="price">${{ repuesto.precio|floatformat:0 }}</span>
+                        </div>
+                        
+                        <div class="mt-2">
+                            <small class="text-muted">
+                                <i class="fas fa-map-marker-alt me-1"></i>
+                                {{ repuesto.estante }}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-info">
+                        No se encontraron repuestos.
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Total de repuestos -->
+        <div class="alert-warning-custom mt-4">
+            <strong>Total de repuestos:</strong> {{ total_repuestos }} items
+        </div>
+    </div>
+</div>
+{% endblock %}

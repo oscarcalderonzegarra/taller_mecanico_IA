@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <a href="{% url 'escaner_ia_menu' %}" class="back-link">
+        <i class="fas fa-arrow-left"></i> Volver al menú
+    </a>
+
+    <div class="content-card">
+        <h2 class="mb-4">Escáner IA</h2>
+
+        <div class="alert-info-custom mb-4">
+            <h4>{{ escaneo.nombre_identificado }}</h4>
+            <p class="mb-3">{{ escaneo.descripcion }}</p>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <strong>Compatibilidad:</strong> {{ escaneo.compatibilidad }}
+                </div>
+                <div class="col-md-6">
+                    <strong>Código:</strong> {{ escaneo.codigo }}
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a href="{% url 'escanear_pieza' %}" class="btn btn-primary-custom btn-lg">
+                Nuevo Escaneo
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

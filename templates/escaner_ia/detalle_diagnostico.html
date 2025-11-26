@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <a href="{% url 'escaner_ia_menu' %}" class="back-link">
+        <i class="fas fa-arrow-left"></i> Volver al menú
+    </a>
+
+    <div class="content-card">
+        <h2 class="mb-4">Escáner IA</h2>
+
+        <div class="alert-warning-custom">
+            <h4 class="text-dark mb-3">{{ diagnostico.tipo_diagnostico }}</h4>
+            
+            <div class="mb-3">
+                <strong>Prioridad:</strong> 
+                <span class="prioridad-{{ diagnostico.prioridad }} ms-2">
+                    {{ diagnostico.get_prioridad_display }}
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <h5 class="text-dark">Tareas recomendadas:</h5>
+                <ul class="mb-0">
+                    {% for tarea in tareas %}
+                        <li>{{ tarea }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="mt-3">
+                <strong>Costo estimado:</strong> 
+                <span class="text-dark">{{ diagnostico.costo_estimado }}</span>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'diagnosticar_vehiculo' %}" class="btn btn-secondary-custom btn-lg">
+                Nuevo Escaneo
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
