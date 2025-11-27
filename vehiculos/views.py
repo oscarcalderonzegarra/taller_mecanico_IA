@@ -4,7 +4,7 @@ from .models import Vehiculo
 from .forms import VehiculoForm
 
 def menu_principal(request):
-    return render(request, 'vehiculos/menu_principal.html')
+    return render(request, 'menu_principal.html')
 
 
 
